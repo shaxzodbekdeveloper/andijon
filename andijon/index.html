@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101c2c">
+  <title>ANDIJONI — Andijon shahri qo‘llanmasi</title>
+  <meta name="description" content="Andijon shahri, tarixiy obidalari, bog‘lari va sayohat uchun foydali ma'lumotlar.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container nav-wrap">
+      <a class="logo" href="#home"><span class="logo-icon">A</span> ANDIJONI<span class="logo-dot">.</span></a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Menyuni ochish">☰</button>
+
+      <nav class="nav" id="nav">
+        <a href="#home">Bosh sahifa</a>
+        <a href="#about">Andijon haqida</a>
+        <a href="#places">Joylar</a>
+        <a href="#map-section">Xarita</a>
+        <a href="#contact">Aloqa</a>
+      </nav>
+      <button class="map-place"
+  data-lat="40.788133"
+  data-lng="72.340644">
+  <span class="map-pin">01</span>
+  <span>
+    <strong>Devonaboy masjidi</strong>
+    <small>Andijon shahri</small>
+  </span>
+  <b>↗</b>
+</button>
+
+<button class="map-place"
+  data-lat="40.7884"
+  data-lng="72.3444">
+  <span class="map-pin">02</span>
+  <span>
+    <strong>Jomiy majmuasi</strong>
+    <small>Andijon shahri</small>
+  </span>
+  <b>↗</b>
+</button>
+
+      <button class="theme-btn" id="themeToggle" aria-label="Rang rejimini almashtirish">☾</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <span class="eyebrow">FARG‘ONA VODIYSINING QADIMIY SHAHRI</span>
+        <h1>Andijonni <span>kashf eting.</span></h1>
+        <p>Tarix, go‘zal manzaralar, madaniyat va unutilmas taassurotlar shahri.</p>
+
+        <div class="hero-actions">
+          <a href="#places" class="btn btn-primary">Joylarni ko‘rish <span>↗</span></a>
+          <a href="#about" class="btn btn-outline">Andijon haqida</a>
+        </div>
+
+        <div class="hero-stats">
+          <div><strong>Qadimiy</strong><span>tarix va madaniyat</span></div>
+          <div><strong>Go‘zal</strong><span>bog‘lar va maskanlar</span></div>
+          <div><strong>Samimiy</strong><span>mehmondo‘stlik</span></div>
+        </div>
+      </div>
+      <div class="hero-bottom">ANDIJON • O‘ZBEKISTON</div>
+    </section>
+
+    <section class="intro section" id="about">
+      <div class="container intro-grid">
+        <div>
+          <span class="section-tag">SHAHARIMIZ BILAN TANISHING</span>
+          <h2>Andijon — tarix va zamonaviylik uyg‘unligi</h2>
+          <p class="muted">
+            Andijon — Farg‘ona vodiysidagi qadimiy shaharlardan biri.
+            Shahar o‘zining tarixiy obidalari, bog‘lari, hunarmandchiligi
+            va boy madaniy merosi bilan tanilgan.
+          </p>
+          <p class="muted">
+            Ushbu qo‘llanma orqali Andijonning diqqatga sazovor joylari,
+            sayr maskanlari va shahar hayoti bilan tanishishingiz mumkin.
+          </p>
+          <a href="#places" class="text-link">Joylarni tomosha qilish →</a>
+        </div>
+
+        <div class="intro-image">
+          <img
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Andijan%20city1.jpg?width=1200"
+            alt="Andijon shahridagi Jome masjidi majmuasi"
+            loading="lazy"
+            onerror="this.src='https://placehold.co/900x650/20364b/ffffff?text=ANDIJON'">
+          <div class="image-caption">Andijon shahri — tarixiy me’morchilik</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="history section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-tag">O‘TMISHDAN BUGUNGACHA</span>
+          <h2>Andijon tarixi</h2>
+          <p class="muted">Shahar tarixiy savdo yo‘llari va Farg‘ona vodiysi madaniyati bilan chambarchas bog‘liq.</p>
+        </div>
+
+        <div class="history-grid">
+          <article class="history-card">
+            <span class="history-number">01</span>
+            <h3>Qadimiy ildizlar</h3>
+            <p>Andijon hududi qadimdan Farg‘ona vodiysining muhim maskanlaridan biri bo‘lib kelgan.</p>
+          </article>
+          <article class="history-card">
+            <span class="history-number">02</span>
+            <h3>Buyuk ipak yo‘li</h3>
+            <p>Vodiyning savdo va hunarmandchilik hayoti shahar rivojiga katta ta’sir ko‘rsatgan.</p>
+          </article>
+          <article class="history-card">
+            <span class="history-number">03</span>
+            <h3>Bobur merosi</h3>
+            <p>Zahiriddin Muhammad Bobur Andijon tarixining eng mashhur siymolaridan biridir.</p>
+          </article>
+          <article class="history-card">
+            <span class="history-number">04</span>
+            <h3>Zamonaviy Andijon</h3>
+            <p>Bugungi Andijon — ta’lim, sanoat, madaniyat va shahar hayoti rivojlanayotgan maskan.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="places-section section" id="places">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-tag">SHAHAR BO‘YLAB SAYOHAT</span>
+          <h2>Andijondagi diqqatga sazovor joylar</h2>
+          <p class="muted">O‘zingizga qiziq bo‘lgan joyni tanlang va batafsil ma’lumot oling.</p>
+        </div>
+
+        <div class="search-panel">
+          <div class="search-box">
+            <span>⌕</span>
+            <input id="searchInput" type="search" placeholder="Joy nomini qidiring...">
+          </div>
+          <button class="clear-search" id="clearSearch">Tozalash</button>
+        </div>
+
+        <div class="filters" id="filters">
+          <button class="filter-btn active" data-filter="all">Barchasi</button>
+          <button class="filter-btn" data-filter="tarix">Tarixiy joylar</button>
+          <button class="filter-btn" data-filter="bog">Bog‘lar</button>
+          <button class="filter-btn" data-filter="madaniyat">Madaniyat</button>
+          <button class="filter-btn" data-filter="sayohat">Sayohat uchun</button>
+        </div>
+
+        <div class="places-grid" id="placesGrid"></div>
+        <div class="empty-state" id="emptyState" hidden>
+          <span>⌕</span>
+          <h3>Hech narsa topilmadi</h3>
+          <p>Boshqa so‘z bilan qidirib ko‘ring.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-section section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-tag">ANDIJON HAYOTI</span>
+          <h2>Shaharda nimalar qilish mumkin?</h2>
+          <p class="muted">Andijonga tashrif buyurganingizda tanishishingiz mumkin bo‘lgan yo‘nalishlar.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon">🍽️</div>
+            <h3>Milliy taomlar</h3>
+            <p>Andijon oshxonasi, milliy taomlar va mahalliy ta’mlarni kashf eting.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">🛍️</div>
+            <h3>Bozor va savdo</h3>
+            <p>Mahalliy bozorlar, savdo markazlari va hunarmandchilik mahsulotlari bilan tanishing.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">🌳</div>
+            <h3>Sayr va dam olish</h3>
+            <p>Shahar bog‘lari va ochiq havodagi sayr maskanlarida hordiq chiqaring.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">🏨</div>
+            <h3>Mehmonxonalar</h3>
+            <p>Safaringiz uchun turar joy va mehmonxona variantlarini izlang.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="map-section section" id="map-section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-tag">MANZILNI TOPING</span>
+          <h2>Andijon xaritasi</h2>
+          <p class="muted">Xaritada belgilangan tarixiy maskanlarni ko‘ring.</p>
+        </div>
+
+        <div class="map-layout">
+          <div id="map" aria-label="Andijon xaritasi"></div>
+          <div class="map-info">
+            <h3>Tarixiy maskanlar</h3>
+            <p class="muted">Quyidagi joylardan birini tanlab xaritada ko‘rishingiz mumkin.</p>
+            <button class="map-place" data-lat="40.787430" data-lng="72.341018">
+              <span class="map-pin">01</span>
+              <span><strong>Devonaboy masjidi</strong><small>Andijon shahri</small></span>
+              <b>↗</b>
+            </button>
+            <button class="map-place" data-lat="40.787800" data-lng="72.340858">
+              <span class="map-pin">02</span>
+              <span><strong>Jome masjidi majmuasi</strong><small>Andijon shahri</small></span>
+              <b>↗</b>
+            </button>
+            <a class="text-link" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=40.7874&mlon=72.3410#map=15/40.7874/72.3410">Xaritani katta ochish ↗</a>
+            <p class="map-note">Eslatma: xarita va manzillar internet orqali yuklanadi. Yo‘lga chiqishdan oldin manzilni tekshiring.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote-section">
+      <div class="container quote-content">
+        <span>“</span>
+        <h2>Har bir shahar o‘z tarixiga ega. Andijon esa o‘z tarixini har bir ko‘chasida saqlaydi.</h2>
+        <p>ANDIJONI — shaharni yangicha kashf eting.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="container footer-grid">
+      <div>
+        <a class="logo footer-logo" href="#home"><span class="logo-icon">A</span> ANDIJONI<span class="logo-dot">.</span></a>
+        <p>Andijon shahri haqida ma’lumot beruvchi sayohat qo‘llanmasi.</p>
+      </div>
+      <div>
+        <h3>Bo‘limlar</h3>
+        <a href="#about">Andijon haqida</a>
+        <a href="#places">Diqqatga sazovor joylar</a>
+        <a href="#map-section">Xarita</a>
+      </div>
+      <div>
+        <h3>Foydali havolalar</h3>
+        <a href="https://uz.wikipedia.org/wiki/Andijon" target="_blank" rel="noopener">Andijon haqida</a>
+        <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener">OpenStreetMap</a>
+        <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> ANDIJONI. Barcha huquqlar hurmat qilinadi.</span>
+      <a href="#home">Yuqoriga ↑</a>
+    </div>
+  </footer>
+
+  <div class="modal" id="placeModal" aria-hidden="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Yopish">×</button>
+      <img id="modalImage" src="" alt="">
+      <div class="modal-body">
+        <span class="section-tag" id="modalCategory"></span>
+        <h2 id="modalTitle"></h2>
+        <p id="modalDescription"></p>
+        <a id="modalMapLink" class="btn btn-primary" href="#" target="_blank" rel="noopener">Xaritada ko‘rish ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-top" id="backTop" aria-label="Yuqoriga qaytish">↑</button>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
